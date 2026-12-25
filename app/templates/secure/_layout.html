@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}{{ f.title }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('main.finding', slug=f.slug) }}">Back to {{ f.id }}</a></p>
+<h1 class="h3">Secured: {{ f.title }}</h1><p class="text-secondary">{{ f.remediation }}</p>
+<div class="panel">{% block demo %}{% endblock %}</div>
+{% endblock %}

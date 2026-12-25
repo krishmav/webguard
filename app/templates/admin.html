@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Users{% endblock %}
+{% block content %}<h1 class="h3">Users</h1><p class="text-secondary">Visible to administrators only.</p>
+<div class="panel p-0 table-responsive"><table class="table mb-0"><thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th></tr></thead><tbody>
+{% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

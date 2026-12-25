@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Remediation{% endblock %}
+{% block content %}
+<h1 class="h3">Remediation plan</h1>
+{% for f in findings %}<div class="panel mb-2"><h2 class="h6"><a href="{{ url_for('main.finding', slug=f.slug) }}">{{ f.id }}: {{ f.title }}</a></h2><p class="mb-1">{{ f.remediation }}</p><span class="small text-secondary">{{ f.remediation_status }}</span></div>{% endfor %}
+{% endblock %}

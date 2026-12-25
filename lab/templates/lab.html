@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WebGuard vulnerable lab</title>
+<style>body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem}header{background:#8e1b3a;color:#fff;padding:1rem}header a{color:#fff}pre{white-space:pre-wrap;background:#f2f2f2;padding:.75rem}input,button{padding:.4rem}</style></head><body>
+<header><b>Deliberately vulnerable lab</b>. Local use only, fake data only. <a href="/">All demos</a></header>
+{% if kind == 'home' %}
+<h1>Demonstrations</h1><ul>
+<li><a href="/sqli?q=%27%20OR%201%3D1%20--">SQL injection</a>: the payload reveals a hidden product</li>
+<li><a href="/reflected?name=%3Cscript%3Ealert(1)%3C%2Fscript%3E">Reflected XSS</a></li>
+<li><a href="/stored">Stored XSS</a>: post &lt;script&gt;alert(1)&lt;/script&gt;</li>
+<li><a href="/csrf">CSRF</a></li><li><a href="/idor/1">IDOR</a>: then change 1 to 2</li>
+<li><a href="/misconfig">Security misconfiguration</a></li><li><a href="/session?sid=chosen-by-attacker">Session fixation</a></li></ul>
+{% elif kind == 'sqli' %}
+<h1>SQL injection</h1><form><input name="q" value="{{ q }}"><button>Search</button></form><pre>{{ sql }}</pre>{% if error %}<pre>{{ error }}</pre>{% endif %}
+<ul>{% for r in rows %}<li>{{ r[0] }} ({{ r[1] }})</li>{% endfor %}</ul>
+{% elif kind == 'reflected' %}
+<h1>Reflected XSS</h1><form><input name="name"><button>Greet</button></form><p>Hello {{ name|safe }}</p>
+{% elif kind == 'stored' %}
+<h1>Stored XSS</h1><form method="post"><input name="body" size="50"><button>Post</button></form><ul>{% for c in comments %}<li>{{ c[0]|safe }}</li>{% endfor %}</ul>
+{% elif kind == 'csrf' %}
+<h1>CSRF</h1><p>Victim email: <b>{{ email }}</b></p><form method="post"><input name="email" value="attacker@lab.test"><button>Send forged change (no token)</button></form>
+{% elif kind == 'idor' %}
+<h1>IDOR: note {{ note_id }}</h1><p>You are signed in as "you". Owner of this note: {{ note[0] }}</p><pre>{{ note[1] }}</pre>
+{% elif kind == 'misconfig' %}
+<h1>Verbose error</h1><pre>{{ trace }}</pre>
+{% elif kind == 'session' %}
+<h1>Insecure session</h1><p>Session ID: <code>{{ sid }}</code>. Signed in as: {{ user or 'nobody' }}</p><form method="post" action="/session?sid={{ sid|urlencode }}"><button>Sign in as student</button></form>
+<p>Anyone who knows this ID now shares the login.</p>
+{% endif %}</body></html>

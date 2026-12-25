@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{ f.id }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('main.dashboard') }}">Back to assessment</a></p>
+<h1 class="h3">{{ f.id }}: {{ f.title }}</h1>
+<p><span class="sev sev-{{ f.severity|lower }}">{{ f.severity }}</span> {{ f.owasp }}, {{ f.cwe }}</p>
+<div class="panel mb-3"><p>{{ f.summary }}</p><p><b>Impact:</b> {{ f.impact }}</p>
+  <p><b>Fix:</b> {{ f.remediation }}</p><p class="mb-0"><b>Testing:</b> {{ f.testing }}. <b>Status:</b> {{ f.remediation_status }}.</p></div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="panel code bad h-100"><h2 class="h6">Vulnerable (local lab only)</h2><pre>{{ f.vulnerable_code }}</pre><p class="small mb-0">Lab path: <code>{{ f.lab }}</code></p></div></div>
+  <div class="col-lg-6"><div class="panel code good h-100"><h2 class="h6">Secured</h2><pre>{{ f.secure_code }}</pre>
+    <a class="btn btn-sm btn-primary" href="{{ '/secure/idor' if f.slug == 'idor' else f.fixed }}">Try the secured version</a></div></div>
+</div>
+{% endblock %}

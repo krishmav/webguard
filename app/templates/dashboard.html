@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Assessment{% endblock %}
+{% block content %}
+<h1 class="h3">Vulnerability assessment</h1>
+<p class="text-secondary">Seven deliberately planted flaws, each paired with a fixed implementation in this application.</p>
+<div class="row g-3 mb-4">
+  {% for level in ['Critical','High','Medium'] %}
+  <div class="col-6 col-md-3"><div class="panel stat sev-{{ level|lower }}"><strong>{{ severity[level] }}</strong>{{ level }} severity</div></div>
+  {% endfor %}
+  <div class="col-6 col-md-3"><div class="panel stat sev-ok"><strong>{{ verified }}/{{ findings|length }}</strong>Fixes verified by tests</div></div>
+</div>
+{% if not results %}<div class="alert alert-warning">No test run recorded. Run the test script, then reload this page.</div>{% endif %}
+<div class="panel p-0">
+  <div class="p-3"><label class="form-label" for="filter">Filter findings</label><input class="form-control" id="filter" placeholder="Title, severity or OWASP category"></div>
+  <div class="table-responsive"><table class="table align-middle mb-0">
+    <thead><tr><th>ID</th><th>Finding</th><th>Severity</th><th>OWASP 2025</th><th>Secured endpoint</th><th>Testing</th><th>Remediation</th></tr></thead>
+    <tbody>
+    {% for f in findings %}
+    <tr data-row><td>{{ f.id }}</td>
+      <td><a href="{{ url_for('main.finding', slug=f.slug) }}">{{ f.title }}</a></td>
+      <td><span class="sev sev-{{ f.severity|lower }}">{{ f.severity }}</span></td>
+      <td>{{ f.owasp }}</td><td><code>{{ f.fixed }}</code></td><td>{{ f.testing }}</td><td>{{ f.remediation_status }}</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+</div>
+{% endblock %}

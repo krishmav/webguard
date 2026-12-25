@@ -1,0 +1,3 @@
+{% extends "secure/_layout.html" %}{% block demo %}
+<form class="d-flex gap-2 mb-3"><input class="form-control" name="name" value="{{ name }}" maxlength="100" aria-label="Your name"><button class="btn btn-primary">Greet</button></form>
+{% if name %}<p class="mb-0">Hello {{ name }}</p>{% endif %}{% endblock %}

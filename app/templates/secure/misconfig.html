@@ -1,0 +1,3 @@
+{% extends "secure/_layout.html" %}{% block demo %}
+<p>Trigger a server failure. You get a generic page; the stack trace goes only to the server log.</p>
+<a class="btn btn-primary" href="?fail=1">Trigger failure</a>{% endblock %}

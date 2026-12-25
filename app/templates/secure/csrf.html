@@ -1,0 +1,3 @@
+{% extends "secure/_layout.html" %}{% block demo %}
+<p>Current email: <b>{{ g.user.email }}</b></p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input class="form-control mb-2" type="email" name="email" maxlength="120" required aria-label="New email"><button class="btn btn-primary">Change email</button></form>{% endblock %}

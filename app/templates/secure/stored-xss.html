@@ -1,0 +1,3 @@
+{% extends "secure/_layout.html" %}{% block demo %}
+<form method="post" class="mb-3"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><textarea class="form-control mb-2" name="body" maxlength="500" required aria-label="Comment"></textarea><button class="btn btn-primary">Post comment</button></form>
+<ul>{% for c in comments %}<li><b>{{ c.username }}:</b> {{ c.body }}</li>{% else %}<li>No comments yet. Post the first one.</li>{% endfor %}</ul>{% endblock %}

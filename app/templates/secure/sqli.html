@@ -1,0 +1,3 @@
+{% extends "secure/_layout.html" %}{% block demo %}
+<form class="d-flex gap-2 mb-3"><input class="form-control" name="q" value="{{ q }}" maxlength="50" aria-label="Product name"><button class="btn btn-primary">Search</button></form>
+<ul>{% for r in rows %}<li>{{ r.name }} ({{ r.category }})</li>{% else %}<li>No products match.</li>{% endfor %}</ul>{% endblock %}
